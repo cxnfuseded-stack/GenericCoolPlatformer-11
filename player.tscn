@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://vqhxgfxbx3lt"]
+
+[ext_resource type="Script" uid="uid://chufjghaw4o43" path="res://player.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://djouyegab6sr8" path="res://kenney_pico-8-platformer/Transparent/Tiles/tile_0106.png" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://badad137n0pn7" path="res://kenney_pico-8-platformer/Transparent/Tiles/tile_0107.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://c7ptirakee6q3" path="res://Knob.png" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://bed54rqpbkmqu" path="res://Knob numbers.png" id="5_sweqy"]
+[ext_resource type="FontFile" uid="uid://dgbd6rb5ktruf" path="res://Pixelify_Sans/at01.ttf" id="6_1jxqw"]
+[ext_resource type="Script" uid="uid://ce6h1inerdfxg" path="res://hurt_box.gd" id="7_1jxqw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lu66n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exai3"]
+size = Vector2(6, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lu66n"]
+size = Vector2(6, 7)
+
+[node name="player" type="CharacterBody2D" unique_id=201748270]
+z_index = 5
+collision_layer = 5
+script = ExtResource("1_i3pqv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=620951055]
+sprite_frames = SubResource("SpriteFrames_lu66n")
+autoplay = "default"
+frame_progress = 0.3671947
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161215563]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_exai3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=248227463]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=885739795]
+zoom = Vector2(4, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=774447958]
+z_index = 10
+position = Vector2(120, 59)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("4_hqtel")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Camera2D" unique_id=432517194]
+z_index = 10
+position = Vector2(121, 57)
+scale = Vector2(0.215, 0.215)
+texture = ExtResource("5_sweqy")
+
+[node name="Speedrun clock" type="Label" parent="Camera2D" unique_id=1379276795]
+offset_left = -22.0
+offset_top = -88.0
+offset_right = 32.57
+offset_bottom = -60.0
+theme_override_fonts/font = ExtResource("6_1jxqw")
+theme_override_font_sizes/font_size = 34
+text = "00:00"
+
+[node name="Timer" type="Timer" parent="." unique_id=660343811]
+wait_time = 0.2
+one_shot = true
+
+[node name="Progressbar timer" type="Timer" parent="." unique_id=658901869]
+wait_time = 0.95
+one_shot = true
+
+[node name="hurt box" type="Area2D" parent="." unique_id=1014441178]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("7_1jxqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurt box" unique_id=1784979919]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_lu66n")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Progressbar timer" to="." method="_on_progressbar_timer_timeout"]

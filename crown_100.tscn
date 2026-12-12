@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://ddc870qd6dtgo"]
+
+[ext_resource type="Script" uid="uid://b5osbvjo056up" path="res://crown_100.gd" id="1_cpkw8"]
+[ext_resource type="Texture2D" uid="uid://ck1rxnt8s4yrd" path="res://SPrites/Winner sprite 100%.png" id="2_ufs4h"]
+[ext_resource type="AudioStream" uid="uid://cyxx1htfqwokc" path="res://SPrites/roblox-old-winning-sound-effect.mp3" id="3_n4fds"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7h3j"]
+size = Vector2(14, 11)
+
+[sub_resource type="Animation" id="Animation_0t63x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_v7riw"]
+resource_name = "pick up"
+length = 1.9666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b0e74"]
+_data = {
+&"RESET": SubResource("Animation_0t63x"),
+&"pick up": SubResource("Animation_v7riw")
+}
+
+[node name="Crown 100" type="Area2D" unique_id=1275430612]
+script = ExtResource("1_cpkw8")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1519578714]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_e7h3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=635467893]
+texture = ExtResource("2_ufs4h")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1522388455]
+stream = ExtResource("3_n4fds")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=30316260]
+libraries/ = SubResource("AnimationLibrary_b0e74")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
